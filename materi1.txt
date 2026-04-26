@@ -3,3 +3,4 @@ materi1.txt
 haiii
 contoh
 aa
+berubah ga
