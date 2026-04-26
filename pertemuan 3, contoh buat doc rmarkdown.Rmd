@@ -1,0 +1,77 @@
+---
+title: "Histogram Pesanan Pelanggan di Negara Nordic"
+author: "Anisa Sulistyowati"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+
+```{r setup, include=FALSE}
+
+knitr::opts_chunk$set(echo = TRUE)
+
+```
+
+
+```{r loadlibrary}
+# Memuat paket yang diperlukan untuk koneksi database dan visualisasi
+library(DBI)
+library(ggplot2)
+library(scales)
+library(odbc)
+```
+
+
+
+# Pendahuluan
+Laporan ini menyajikan banyaknya item untuk tiap product scale dari database *classicmodels*. Proses ini mengintegrasikan **SQL** untuk pengambilan data dan R untuk visualisasi.
+
+
+# Koneksi Database dan Pengambilan Data
+Langkah pertama adalah membangun koneksi antara RStudio dan database MySQL menggunakan fungsi dbConnect()
+
+
+```{r koneksidata}
+con <- DBI::dbConnect(odbc::odbc(),
+Driver = "MySQL ODBC 8.0 ANSI Driver",
+Server = "127.0.0.1",
+Database = "classicmodels",
+UID = "root",
+PWD = "8122006a", 
+Port = 3306)
+
+
+```
+
+
+Setelah koneksi terjalin, kita menggunakan blok kode SQL untuk mendapatkan banyaknya item untuk tiap product scale. Simpan data hasil kueri data dalam suatu data frame R.
+
+
+```{r kueri1}
+# Mendapatkan data yang diperlukan
+data1 <- dbGetQuery(con, "SELECT productScale,
+COUNT(*) AS totalItems
+FROM products
+GROUP BY productScale")
+
+data1
+```
+
+
+# Visualisasi banyaknya item tiap product scale
+
+Kita menggunakan library ggplot2 untuk membuat barchart. Fungsi geom_bar() digunakan untuk melihat banyaknya item tiap product scale.
+
+
+```{r barchart01}
+
+# Membuat barchart untuk banyaknya item tiap product scale
+ggplot(data1, aes(x = productScale, y = totalItems)) +
+geom_bar(stat = "identity", fill = "pink", alpha = 1) +
+theme_minimal() +
+labs(title = "Total Item per Skala Produk",
+x = "Skala Produk",
+y = "Total Item") +
+theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+```

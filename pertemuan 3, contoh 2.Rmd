@@ -1,0 +1,88 @@
+---
+title: "Histogram Pesanan Pelanggan di Negara Nordic"
+author: "Anisa Sulistyowati"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+
+```{r setup, include=FALSE}
+
+knitr::opts_chunk$set(echo = TRUE)
+
+```
+
+
+```{r loadlibrary}
+# Memuat paket yang diperlukan untuk koneksi database dan visualisasi
+library(DBI)
+library(ggplot2)
+library(scales)
+library(odbc)
+```
+
+
+
+# Pendahuluan
+Laporan ini menyajikan banyaknya item untuk tiap product scale dari database "classicmodels". Proses ini mengintegrasikan SQL untuk pengambilan data dan *R* untuk visualisasi.
+
+
+# Koneksi Database dan Pengambilan Data
+Langkah pertama adalah membangun koneksi antara RStudio dan database MySQL menggunakan fungsi dbConnect()
+
+
+```{r data}
+con <- DBI::dbConnect(odbc::odbc(),
+                      
+Driver = "MySQL ODBC 8.0 ANSI Driver",
+Server = "127.0.0.1",
+Database = "classicmodels",
+UID = "root",
+PWD = "8122006a", 
+Port = 3306)
+
+
+```
+
+
+Setelah koneksi terjalin, kita menggunakan blok kode *SQL* untuk mendapatkan data nilai penjualan riap pesanan di Negara Nordic untuk tiap Order Number. Simpan data hasil kueri data dalam suatu data *frame R*.
+
+
+```{r kueri1}
+# Mendapatkan data yang diperlukan
+data1 <- dbGetQuery(con, "select o.orderNumber, country, sum(quantityordered*priceeach) as total_value
+from orders o
+join orderdetails od on o.orderNumber = od.orderNumber 
+join customers c on o.customerNumber = c.customerNumber
+where c.country in ('Denmark','Finland','Norway','Sweden')
+group by o.orderNumber")
+
+data1
+```
+
+
+# Visualisasi Histogram Nilai Pesanan
+Kita menggunakan library ggplot2 untuk membuat histogram Fungsi geom_bar() digunakan untuk menampilkan histogram distribusi frekusensi dari data total value di negara yang tergabung dalam Nordic.
+
+
+```{r Histogram}
+
+# Membuat Histogram
+
+ggplot(data1, aes(x = total_value)) +
+geom_histogram(aes(fill=after_stat(count)), bins = 15,
+               color = "gray") +
+  stat_bin(bins=15,geom = "text", aes(label = 
+  after_stat(count), vjust = -0.5, size = 3)) +
+theme_minimal() + 
+labs(title = "Distribusi Nilai Pesanan di negara Nordic",
+     subtitle = "Negara : Norwegia, Denmark, Finland, Swedia ",
+     x = "Nilai Pesanan (USD)",
+     y = "Frekuensi (Jumlah Pesanan)") +
+scale_fill_gradient(low = "#FFD6EE", high = "#DCECE9") +
+scale_x_continuous(labels=label_dollar()) +
+  scale_y_continuous(expand=expansion(mult =
+                                         c(0,0.15))) +
+  theme(legend.position = "none")
+
+```

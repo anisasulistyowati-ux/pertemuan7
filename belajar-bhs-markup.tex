@@ -1,0 +1,378 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={belajar menggunakan bahasa markup},
+  pdfauthor={Anisa Sulistyowati\_M0725061},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{belajar menggunakan bahasa markup}
+\author{Anisa Sulistyowati\_M0725061}
+\date{2026-04-09}
+
+\begin{document}
+\maketitle
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Memuat paket yang diperlukan untuk visualisasi}
+\FunctionTok{library}\NormalTok{(DBI)}
+\FunctionTok{library}\NormalTok{(odbc)}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{library}\NormalTok{(scales)}
+\end{Highlighting}
+\end{Shaded}
+
+/* Penggunaan Inline CSS pada R-Markdown */
+
+Pendahuluan
+
+\section{Penulisan Dengan Struktur
+Markdown}\label{penulisan-dengan-struktur-markdown}
+
+Dokumen ini menyajikan hasil analisis data dengan memanfaatkan
+\textbf{R-Markdown} sebagai alat utama dalam pengolahan dan penyusunan
+laporan. Dengan integrasi \textbf{HTML}, tampilan laporan menjadi lebih
+\emph{dinamis} dan \textbf{fleksibel}, memungkinkan penyajian tabel,
+gambar, serta elemen interaktif yang tidak dapat dicapai hanya dengan
+Markdown biasa.
+
+Kombinasi kedua teknologi ini memberikan kemudahan dalam menyusun
+laporan yang tidak hanya \textbf{informatif}, tetapi juga lebih
+\textbf{profesional} dan mudah dibaca. Selain itu, penggunaan
+\textbf{CSS} dalam HTML semakin memperkaya estetika tampilan, menjadikan
+dokumen lebih menarik dan sesuai dengan standar penyajian visual yang
+baik.
+
+Dengan pendekatan ini, analisis data dapat dikomunikasikan secara lebih
+\textbf{jelas} dan \textbf{efektif} kepada pembaca.
+
+\textbf{Referensi tambahan:}
+
+🔗\href{https://rmarkdown.rstudio.com/}{Dokumentasi R-Markdown}
+
+Penulisan Dengan tag html
+
+R-Markdown memberikan kemudahan dalam menyusun laporan berbasis data
+dengan struktur yang ringkas dan fleksibel.
+
+Dengan dukungan HTML, pengguna dapat memperkaya tampilan dokumen
+menggunakan elemen seperti tabel, gambar, dan format teks yang lebih
+variatif.
+
+Selain itu, integrasi dengan CSS memungkinkan personalisasi gaya agar
+laporan lebih estetis dan profesional, mulai dari pemilihan warna, font,
+hingga tata letak elemen.
+
+Kombinasi ketiga teknologi ini membantu menyampaikan analisis data
+secara lebih jelas dan terstruktur, sehingga pembaca dapat memahami
+hasil dengan lebih mudah.
+
+Dengan pendekatan ini, penyusunan laporan menjadi lebih efisien dan
+menarik tanpa mengorbankan keakuratan informasi yang disajikan.
+
+🔗 Pelajari lebih lanjut tentang R-Markdown
+
+\section{Data}\label{data}
+
+Proses ini mengintegrasikan \textbf{SQL} untuk pengambilan data dan
+\textbf{R} untuk visualisasi.
+
+\subsection{Koneksi Data}\label{koneksi-data}
+
+Langkah pertama adalah membangun koneksi antara RStudio dan database
+MySQL menggunakan fungsi \texttt{dbConnect()}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{con }\OtherTok{=} \FunctionTok{dbConnect}\NormalTok{(}\FunctionTok{odbc}\NormalTok{(),}
+                 \AttributeTok{Driver =} \StringTok{"MySQL ODBC 8.0 ANSI Driver"}\NormalTok{,}
+                 \AttributeTok{Server =} \StringTok{"127.0.0.1"}\NormalTok{,}
+                 \AttributeTok{UID =} \StringTok{"root"}\NormalTok{,}
+                 \AttributeTok{PWD =} \StringTok{"8122006a"}\NormalTok{,}
+                 \AttributeTok{Port =} \DecValTok{3306}\NormalTok{,}
+                 \AttributeTok{database =} \StringTok{"classicmodels"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Ambil Data}\label{ambil-data}
+
+Setelah koneksi terjalin, kita menggunakan blok kode SQL untuk
+mendapatkan data nilai pesanan di negara Nordic. Simpan data hasil kueri
+data dalam suatu data frame R.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{query }\OtherTok{\textless{}{-}} \StringTok{"SELECT o.ordernumber, country, sum(quantityordered*priceeach) as total\_value}
+\StringTok{FROM orders o}
+\StringTok{JOIN orderdetails od ON o.orderNumber=od.orderNumber}
+\StringTok{JOIN customers c ON o.customerNumber=c.customerNumber}
+\StringTok{WHERE country IN (\textquotesingle{}Denmark\textquotesingle{}, \textquotesingle{}Finland\textquotesingle{}, \textquotesingle{}Norway\textquotesingle{}, \textquotesingle{}Sweden\textquotesingle{})}
+\StringTok{GROUP BY o.orderNumber"}
+
+\NormalTok{data }\OtherTok{\textless{}{-}} \FunctionTok{dbGetQuery}\NormalTok{(con, query)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Ringkasan Data}\label{ringkasan-data}
+
+Ringkasan data merupakan ringkasan statistik deskriptif dari data,
+seperti nilai minimum, kuartil pertama, median, mean (rata-rata),
+kuartil ketiga, dan maksimum untuk data numerik, serta hitungan kategori
+untuk data faktor.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(data,}
+             \AttributeTok{caption =} \StringTok{"Data Nilai Pesanan Negara Nordic"}\NormalTok{,}
+             \AttributeTok{col.names =} \FunctionTok{c}\NormalTok{(}\StringTok{"Order Number"}\NormalTok{, }\StringTok{"Country"}\NormalTok{, }\StringTok{"Total Value"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}rlr@{}}
+\caption{Data Nilai Pesanan Negara Nordic}\tabularnewline
+\toprule\noalign{}
+Order Number & Country & Total Value \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Order Number & Country & Total Value \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+10103 & Norway & 50218.95 \\
+10105 & Denmark & 53959.21 \\
+10112 & Sweden & 7674.94 \\
+10141 & Finland & 29716.86 \\
+10151 & Finland & 32723.04 \\
+10155 & Finland & 37602.48 \\
+10158 & Norway & 1491.38 \\
+10161 & Denmark & 36164.46 \\
+10167 & Sweden & 44167.09 \\
+10181 & Norway & 55069.55 \\
+10188 & Norway & 29954.91 \\
+10238 & Denmark & 28211.70 \\
+10239 & Finland & 16212.59 \\
+10247 & Finland & 28394.54 \\
+10256 & Denmark & 4710.73 \\
+10284 & Norway & 32260.16 \\
+10289 & Norway & 12538.01 \\
+10291 & Sweden & 48809.90 \\
+10299 & Finland & 34341.08 \\
+10301 & Norway & 36798.88 \\
+10309 & Norway & 17876.32 \\
+10314 & Denmark & 53745.34 \\
+10320 & Sweden & 16799.03 \\
+10325 & Norway & 34638.14 \\
+10326 & Sweden & 19206.68 \\
+10327 & Denmark & 20564.86 \\
+10334 & Sweden & 23014.17 \\
+10363 & Finland & 45785.34 \\
+10373 & Finland & 46770.52 \\
+10377 & Finland & 23602.90 \\
+10389 & Sweden & 27966.54 \\
+10406 & Denmark & 21638.62 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   ordernumber      country           total_value   
+##  Min.   :10103   Length:32          Min.   : 1491  
+##  1st Qu.:10166   Class :character   1st Qu.:20225  
+##  Median :10286   Mode  :character   Median :29836  
+##  Mean   :10257                      Mean   :30395  
+##  3rd Qu.:10325                      3rd Qu.:39244  
+##  Max.   :10406                      Max.   :55070
+\end{verbatim}
+
+\subsection{Contoh Membuat Tabel Data Secara
+Manual}\label{contoh-membuat-tabel-data-secara-manual}
+
+Order Number
+
+Country
+
+Total Value
+
+20001
+
+Norway
+
+50000
+
+20002
+
+Denmark
+
+100000
+
+\section{Analisis Data}\label{analisis-data}
+
+Laporan ini menyajikan analisis data untuk nilai pesanan dari
+negara-negara Nordic dari database \emph{classicmodels}.
+
+\subsection{Menambahkan Gambar}\label{menambahkan-gambar}
+
+\subsubsection{Menambahkan Gambar dengan sintaks
+Markdown}\label{menambahkan-gambar-dengan-sintaks-markdown}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{C:/Users/sulis/Downloads/peta-nordic.jpg}}
+\caption{Gambar 1. Peta Negara-Negara Nordic dengan sintaks Markdown}
+\end{figure}
+
+\subsubsection{Menambahkan Gambar dengan tag
+HTML}\label{menambahkan-gambar-dengan-tag-html}
+
+Gambar 2. Peta Negara-Negara Nordic dengan tag HTML
+
+\subsection{Visualisasi banyaknya item tiap product
+scale}\label{visualisasi-banyaknya-item-tiap-product-scale}
+
+Kita menggunakan library \texttt{ggplot2} untuk membuat histogram.
+Fungsi \texttt{geom\_histogram()} digunakan untuk melihat distribusi
+frekuensi nilai pesanan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Membuat histogram dari nilai pesanan}
+
+\FunctionTok{ggplot}\NormalTok{(data, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ total\_value)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{fill =} \FunctionTok{after\_stat}\NormalTok{(count)), }
+                 \AttributeTok{bins =} \DecValTok{15}\NormalTok{, }\AttributeTok{color=}\StringTok{\textquotesingle{}white\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{stat\_bin}\NormalTok{(}\AttributeTok{bins =} \DecValTok{15}\NormalTok{, }\AttributeTok{geom =} \StringTok{"text"}\NormalTok{, }
+           \FunctionTok{aes}\NormalTok{(}\AttributeTok{label =}\FunctionTok{after\_stat}\NormalTok{(count)), }\AttributeTok{vjust=}\SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_gradient}\NormalTok{(}\AttributeTok{low=}\StringTok{\textquotesingle{}lightgreen\textquotesingle{}}\NormalTok{, }\AttributeTok{high =} \StringTok{\textquotesingle{}darkgreen\textquotesingle{}}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{labels =} \FunctionTok{label\_dollar}\NormalTok{())}\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{expand =} \FunctionTok{expansion}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\FloatTok{0.15}\NormalTok{)))}\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribusi Nilai Pesanan di negara Nordic"}\NormalTok{,}
+       \AttributeTok{subtitle =} \StringTok{"Negara : Denmark, Finland, Norway, Sweden"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Nilai Pesanan (USD)"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Frekuensi"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{legend.position =} \StringTok{"none"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{belajar-bhs-markup_files/figure-latex/histogram-1.pdf}}
+
+Referensi Cheat Sheet untuk Penggunaan CSS
+
+🔗 Referensi Cheatsheet CSS
+
+\end{document}
